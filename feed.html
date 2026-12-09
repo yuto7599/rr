@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="誰かの悲劇も、あなたへのおすすめ。架空のSNSから、現代の「精神の麻痺」を考える体験型ドキュメンタリー。">
+  <meta name="theme-color" content="#101012">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>FOR YOU.｜誰かの悲劇も、あなたへのおすすめ。</title>
+  <link rel="preload" href="./assets/posts/cat.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/posts.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+  <noscript><style>#feed[hidden], .no-script-hide { display:none !important } #story[hidden] { display:block !important }</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#analysis">分析へ移動</a>
+  <main id="main">
+    <section id="feed" class="feed-stage" aria-label="架空のSNSフィード" hidden>
+      <header class="desk-intro">
+        <p class="kicker"><span class="red-line"></span> INTERACTIVE DOCUMENTARY</p>
+        <h1 class="wordmark" aria-label="FOR YOU.">FOR<br>YOU<span>.</span></h1>
+        <p class="desk-tagline">誰かの悲劇も、<br>あなたへのおすすめ。</p>
+        <p class="desk-note">高校論理国語「精神の麻痺」</p>
+      </header>
+
+      <div class="feed-shell">
+        <div id="stream" class="stream" aria-label="おすすめ投稿。上下で投稿を移動できます。" tabindex="0"></div>
+        <header class="feed-top">
+          <button type="button" class="feed-brand" data-op="about" aria-label="この作品について">FOR YOU<span>.</span></button>
+          <div class="feed-tab" aria-current="page">おすすめ</div>
+          <button type="button" class="feed-record" data-op="record" aria-label="体験を終えて行動記録へ">記録 <span data-icon="chart"></span></button>
+        </header>
+        <nav class="feed-dock" aria-label="投稿の移動">
+          <button type="button" class="dock-button" data-op="prev" aria-label="前の投稿"><span data-icon="up"></span></button>
+          <div class="feed-position">
+            <span id="feed-position" class="position-number" aria-live="polite">01 / 09</span>
+            <div id="feed-progress" class="progress-track" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="dock-button" data-op="next" aria-label="次の投稿"><span data-icon="down"></span></button>
+        </nav>
+        <span class="feed-fiction">架空のフィード</span>
+      </div>
+
+      <aside class="desk-guide" aria-label="操作案内">
+        <div class="guide-title"><span class="red-line"></span> THE FEED</div>
+        <p class="guide-description">投稿の上でスクロール。<br>上下キーでも移動できます。</p>
+        <p id="desk-position" class="guide-position" aria-hidden="true">01<span> / 09</span></p>
+        <a class="guide-jump" href="#analysis">分析から読む</a>
+        <a class="guide-jump" href="./index.html">おすすめスロット</a>
+      </aside>
+    </section>
+
+    <div id="story" hidden>
+      <header class="story-nav">
+        <a class="story-brand" href="./index.html" aria-label="FOR YOU. スロットへ">FOR YOU<span>.</span></a>
+        <nav aria-label="作品の目次">
+          <a href="#record" class="no-script-hide">記録</a>
+          <a href="#analysis">分析</a>
+          <a href="#studio">解決策</a>
+          <a href="#sources">出典</a>
+        </nav>
+      </header>
+
+      <noscript><p class="container no-script">投稿の操作にはJavaScriptが必要です。本文と出典はこのまま読めます。</p></noscript>
+
+      <section id="record" class="no-script-hide" aria-labelledby="record-title">
+        <div class="record-hero">
+          <div class="container">
+            <p class="kicker"><span class="red-line"></span> STAGE 04 ／ 行動記録</p>
+            <h2 id="record-title" tabindex="-1">ここで、<br>スクロールを<wbr>止める。</h2>
+            <p>さっきのフィードで、あなたがしたこと。</p>
+          </div>
+        </div>
+        <div class="container report">
+          <div class="metrics">
+            <div><strong id="seen-total">0</strong><span>見た投稿</span></div>
+            <div><strong id="move-total">0</strong><span>投稿間の移動</span><small id="scroll-total"></small></div>
+            <div><strong id="like-total">0</strong><span>いいねした投稿</span></div>
+            <div><strong id="open-total">0</strong><span>コメントを開いた回数</span></div>
+          </div>
+
+          <div class="report-grid">
+            <figure class="time-chart">
+              <figcaption class="report-heading">どれくらい表示していた？</figcaption>
+              <div id="category-times" class="category-times"></div>
+              <p class="fine">タブが表示されていた間の合計。コメントや共有などを開いていた時間は除きます。投稿の本数も、表示された時間に影響します。</p>
+            </figure>
+            <div class="answer-report">
+              <p class="kicker"><span class="red-line"></span> あの教室の投稿</p>
+              <h3>最初にどう思った？</h3>
+              <p id="first-answer" class="answer-output"></p>
+              <p id="reflection-answer" class="fine"></p>
+            </div>
+          </div>
+
+          <details class="detail-row">
+            <summary>投稿ごとの表示時間と操作</summary>
+            <div id="post-times"></div>
+            <p id="other-actions" class="fine"></p>
+          </details>
+          <p class="record-note">長く表示していた理由は、興味、違和感、読み返しなどさまざま。この記録から分かるのは画面上で起きたことまで。</p>
+          <div class="button-row">
+            <a class="btn btn-dark" href="#analysis">なぜ反応したくなるのか</a>
+            <a class="btn btn-outline" href="#feed">フィードに戻る</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="analysis" class="analysis-section">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker"><span class="red-line"></span> STAGE 05 ／ 現代社会の分析</p>
+            <h2 id="analysis-title" tabindex="-1">なぜ、<br>見続けてしまうのか。</h2>
+            <p class="lede">私は、「精神の麻痺」は今のSNSでも起こりうると思う。誰かの失敗を見て笑うときも、問題のある行動に怒るときも、相手の状況を考える前に反応できるからだ。</p>
+          <p class="lede machine-context">同じ投稿でも、写真、短い見出し、数字のどこを最初に見るかで印象が変わる。スロットでは、この反応を次に何が出るかに反映した。現実のSNSでは、おすすめの決まり方にいくつもの要素が関わる。</p>
+          </div>
+
+          <article class="case-study" aria-labelledby="case-title">
+            <div class="case-label"><span>実在の事例</span><strong>2020</strong></div>
+            <div>
+              <h3 id="case-title">『テラスハウス』の配信から<br class="case-break">SNS上の中傷へ</h3>
+              <p>2020年3月31日、番組の一話がNetflixで配信された。その後、出演者の木村花さんにSNS上で非難が集中した。5月14日に番組公式YouTubeで未公開映像が配信されると、誹謗中傷が再び起きた。</p>
+              <ol class="case-timeline">
+                <li><time datetime="2020-03-31">3.31</time><span>Netflixで配信</span></li>
+                <li><time datetime="2020-05-14">5.14</time><span>未公開映像を配信</span></li>
+                <li><time datetime="2020-05-19">5.19</time><span>地上波で放送</span></li>
+              </ol>
+              <p>BPOの放送人権委員会は5月19日の地上波放送を審理した。人権侵害とまでは認めず、出演者の心身の健康状態への配慮を欠いた点に、放送倫理上の問題があったと判断した。</p>
+              <p class="source-line"><a href="https://www.bpo.gr.jp/?p=10741" target="_blank" rel="noopener noreferrer">BPO「放送人権委員会決定 第76号」</a> · <a href="https://www.bpo.gr.jp/?p=11247" target="_blank" rel="noopener noreferrer">経緯と判断の解説</a></p>
+            </div>
+          </article>
+
+          <div class="angles">
+            <div class="angles-heading">
+              <h3>一つの炎上を、三つの方向から</h3>
+              <p class="fine">この作品で「精神の麻痺」を考えるために設けた三つの視点。</p>
+            </div>
+            <article class="angle">
+              <div class="angle-key"><span>01</span><h4>感情の麻痺</h4></div>
+              <div><p>同じ画面で猫の写真を笑って見た直後に、誰かが雨の中で困っている投稿が出てくる。軽い調子の見出しや笑うコメントがあると、その人の困りごとまで「次のネタ」として見てしまいやすい。</p><p>リアリティ番組でも、編集された場面が出演者の性格そのものに見えることがある。私たちが見終えて次の投稿へ進んだ後も、当事者はその反応を受け続ける。</p></div>
+            </article>
+            <article class="angle">
+              <div class="angle-key"><span>02</span><h4>思考の麻痺</h4></div>
+              <div><p>教室の投稿で見えたのは、生徒が立ち上がった数秒間。反応の多い批判が一番上にあると、その切り抜きだけで「みんなが同じ事情を知っている」ように感じるかもしれない。</p><p>そこに正義感が加わると、慎重な人まで黙っているように見える。だからこそ「映っていた行為」「周りの解釈」「まだ知らない事実」を分けて考えたい。</p></div>
+            </article>
+            <article class="angle">
+              <div class="angle-key"><span>03</span><h4>責任感の麻痺</h4></div>
+              <div><p>大勢の中では一件の書き込みが小さく見える。匿名なら相手の反応を見ずに言葉を送れる場面がある。匿名には、被害を相談したり告発したりしやすくする面もある。何を変えてほしいのかを伝える批判には意味がある。反応が人格への非難や晒し直しに移れば、その人に負担が集中する。</p><p>ここで生まれるずれは、送る側にとっての「大勢のうちの一回」と、受け取る側にとっての「一人に届く重なり」だ。</p></div>
+            </article>
+          </div>
+
+          <div class="feedback-study">
+            <p class="kicker"><span class="red-line"></span> 反応がまた反応を呼ぶ</p>
+            <h3>設計は、何を目立たせる？</h3>
+            <ol class="cycle" aria-label="炎上が広がりうる流れの概念図">
+              <li><span>切り抜き</span><small>文脈が減る</small></li>
+              <li><span>強い反応</span><small>批判や共有が集まる</small></li>
+              <li><span>目に入る</span><small>数や順位で目立つ</small></li>
+              <li><span>次の反応</span><small>さらに人に届く</small></li>
+            </ol>
+            <p class="fine">炎上が広がりうる流れを表した概念図。</p>
+            <div class="study-columns">
+              <div>
+                <h4>怒りの表現と周囲の反応</h4>
+                <p>Bradyらは、当時のTwitterの投稿データと模擬SNSでの実験を調べた。怒りを表す投稿への好意的な反応や、周囲が普段どれだけ怒りを表すかが、その後の投稿の仕方と関係していた。研究で測ったのは文章での怒りの表現。本人の気持ちや、日本の高校生にも同じ傾向があるかは、この研究からは分からない。</p>
+                <p class="source-line"><a href="https://www.science.org/doi/10.1126/sciadv.abe5641" target="_blank" rel="noopener noreferrer">Brady et al.（2021）｜Science Advances</a></p>
+              </div>
+              <div>
+                <h4>おすすめの手がかりは「反応」</h4>
+                <p>TikTokは、視聴した内容やいいね、共有などをおすすめの手がかりに使うと説明している。「納得して見た」「腹が立って見た」は、どちらも視聴という行動になる。視聴を手がかりにする画面では、反応を集めやすい投稿がまた目に入る可能性がある。画面に出る順番には、私たちの行動と運営の設計の両方が関わっている。</p>
+                <p class="source-line"><a href="https://newsroom.tiktok.com/learn-why-a-video-is-recommended-for-you?lang=en" target="_blank" rel="noopener noreferrer">TikTokによるおすすめの説明</a></p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="public-materials" aria-labelledby="public-title">
+            <h3 id="public-title">実際に公開されている投稿</h3>
+            <div class="public-grid">
+              <article>
+                <span class="public-icon" data-icon="play"></span>
+                <p class="kicker">政府広報 ／ YouTube Shorts</p>
+                <h4>危険度が分かる情報を届ける</h4>
+                <p>政府広報のショート動画は、どこで水害などの危険が高まっているかを調べる「キキクル」を紹介している。短い投稿は、視聴者を確かめるための情報へ案内することにも使える。</p>
+                <a class="text-link" href="https://www.youtube.com/watch?v=b7prqBt2kSg" target="_blank" rel="noopener noreferrer">防災の公式ショートを見る</a>
+              </article>
+              <article>
+                <span class="public-icon" data-icon="play"></span>
+                <p class="kicker">拡散した偽動画 ／ ファクトチェック</p>
+                <h4>「インドで巨大なひょう」の映像</h4>
+                <p>2026年5月、インドの災害を映したとして動画がXで拡散した。日本ファクトチェックセンターは、同じ映像が別の国の出来事としても流通したことや、氷が落ちる前に屋根が壊れる描写を調べ、AIによる生成と判定した。</p>
+                <a class="text-link" href="https://www.youtube.com/watch?v=Wrh2ZL6J2S4" target="_blank" rel="noopener noreferrer">検証のショートを見る</a>
+                <a class="text-link secondary-link" href="https://www.factcheckcenter.jp/fact-check/disasters/india-hail-viral-video-ai-generated/" target="_blank" rel="noopener noreferrer">拡散時の投稿画像と検証記事</a>
+              </article>
+              <article>
+                <span class="public-icon" data-icon="play"></span>
+                <p class="kicker">文部科学省 ／ YouTube</p>
+                <h4>学校で撮られた動画が広がると</h4>
+                <p>学校内の暴力を撮った動画が投稿されるという架空の事例を使った教材。撮った人、投稿した人、広めた人が、それぞれの段階で何を考えられるかを見比べられる。</p>
+                <a class="text-link" href="https://www.youtube.com/watch?v=kBKlsXSHJgo" target="_blank" rel="noopener noreferrer">文部科学省の動画教材を見る</a>
+              </article>
+            </div>
+          </aside>
+
+          <a class="btn btn-dark" href="#studio">改善したSNSを試す</a>
+        </div>
+      </section>
+
+      <section id="studio" class="studio-section">
+        <div class="container">
+          <div class="section-head">
+            <p class="kicker"><span class="red-line"></span> STAGE 06 ／ 解決策を試す</p>
+            <h2 id="studio-title" tabindex="-1">反応する前に、<br>できること。</h2>
+            <p class="lede">教室の投稿を、別の設計で開いてみる。今度は、数字の表示を変えたり、共有の前に立ち止まったりできる。</p>
+          </div>
+
+          <div class="studio-demo no-script-hide" aria-label="改善した架空SNS">
+            <article class="studio-post" aria-label="教室の架空投稿">
+              <header><strong>FOR YOU<span>.</span></strong><span>設計を変えたフィード</span></header>
+              <div id="studio-media" class="studio-media"></div>
+              <div class="studio-caption">
+                <span class="studio-author">@kyoushitsu_log</span>
+                <h3>授業中、いきなり立ち上がった。</h3>
+                <p id="studio-counts" class="fine"></p>
+              </div>
+              <div class="studio-actions">
+                <button class="btn btn-outline" type="button" data-op="studio-context"><span data-icon="layers"></span>背景と情報源</button>
+                <button class="btn btn-outline" type="button" data-op="studio-share"><span data-icon="share"></span>共有する</button>
+              </div>
+              <p id="studio-feedback" class="studio-feedback" role="status" hidden></p>
+            </article>
+            <div class="studio-comments">
+              <div class="studio-comment-head">
+                <h3>コメント</h3>
+                <button class="toggle" type="button" data-op="studio-counts" aria-pressed="true">反応数を表示<span class="switch"></span></button>
+              </div>
+              <p class="fine">数字だけを切り替えます。コメントの内容と順番は同じです。</p>
+              <ol id="studio-list" class="comment-list"></ol>
+              <p class="studio-question">数字を隠したとき、どの言葉が気になった？</p>
+            </div>
+          </div>
+
+          <div class="proposals">
+            <article>
+              <span class="proposal-letter">A</span>
+              <h3>共有する前に四つ確認する</h3>
+              <p>出典・前後の事情・本人への影響・共有の必要性を確かめる。追い詰められている人を助けたいときは、本人が特定される動画の再投稿を見送り、学校や相談先に伝える方法もある。</p>
+              <p class="tradeoff">運営側は、急に広がった投稿や出典が不明な投稿を優先して確認を促す。災害時の公式情報まで共有を遅らせないことも必要だ。正当な問題提起まで萎縮しないよう、対象の基準と警告の理由を示し、異議を伝えられるようにする。</p>
+            </article>
+            <article>
+              <span class="proposal-letter">B</span>
+              <h3>反応数を隠す設定を選べるようにする</h3>
+              <p>数字から受ける印象を弱めるため、運営側が表示のオン・オフを用意する。何に賛成しているのかを、自分でもう一度言葉にする。</p>
+              <p class="tradeoff">数字は有用な投稿を探す目安にもなる。非表示にしても、コメントの掲載順や周りの言葉は判断に影響しうる。</p>
+            </article>
+            <article>
+              <span class="proposal-letter">C</span>
+              <h3>元の資料と分かっていないことを示す</h3>
+              <p>投稿のそばに出典、撮影や公開の時点、切り取られた前後を表示する。内容が確かめられない場合は保留する。</p>
+              <p class="tradeoff">元の資料にも偏りはありうる。本人を特定する情報は広げず、補足の根拠や更新履歴を見られるようにする。</p>
+            </article>
+          </div>
+
+          <div class="studio-close">
+            <p>個人でできるのは、広める前に事実を確かめ、相手に届く影響を考えること。運営にできるのは、それを急がずにできる画面を用意すること。</p>
+            <a class="btn btn-light" href="#ending">エンディングへ</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="ending" class="ending-section" aria-labelledby="ending-title">
+        <div class="container">
+          <p class="kicker"><span class="red-line"></span> STAGE 07 ／ エンディング</p>
+          <h2 id="ending-title" tabindex="-1">画面の向こうにも、<br><span>人間がいる。</span></h2>
+          <p class="ending-note">『藤野先生』で魯迅が「精神の麻痺」を感じたのは、幻灯に映った、処刑されようとする人を取り囲む見物人の姿だった。画面の中の出来事に向き合えているかという問いは、今の私たちにも向いている。</p>
+          <div class="button-row ending-links">
+            <button class="btn btn-dark no-script-hide" type="button" data-op="reset">もう一度体験する</button>
+            <a class="btn btn-outline" href="./index.html">もう一度スロットを回す</a>
+            <a class="btn btn-outline" href="#analysis">分析を見直す</a>
+            <a class="btn btn-outline" href="#studio">解決策を試す</a>
+            <a class="btn btn-outline" href="#sources">参考文献</a>
+          </div>
+          <details id="sources" class="detail-row sources">
+            <summary>参考文献・公開資料</summary>
+            <ol>
+              <li>放送倫理・番組向上機構（BPO）放送人権委員会（2021年3月30日）「リアリティ番組出演者遺族からの申立て」第76号。<a href="https://www.bpo.gr.jp/?p=10741" target="_blank" rel="noopener noreferrer">決定と全文PDF</a></li>
+              <li>BPO放送人権委員会（2022年2月18日）「『リアリティ番組』をテーマに意見交換会を開催」。<a href="https://www.bpo.gr.jp/?p=11247" target="_blank" rel="noopener noreferrer">時系列と判断の解説</a></li>
+              <li>Brady, W. J., McLoughlin, K., Doan, T. N., &amp; Crockett, M. J.（2021）. “How social learning amplifies moral outrage expression in online social networks.” <i>Science Advances</i>, 7(33), eabe5641. <a href="https://doi.org/10.1126/sciadv.abe5641" target="_blank" rel="noopener noreferrer">論文</a></li>
+              <li>TikTok Newsroom, “Learn why a video is recommended For You.” <a href="https://newsroom.tiktok.com/learn-why-a-video-is-recommended-for-you?lang=en" target="_blank" rel="noopener noreferrer">おすすめの説明</a></li>
+              <li>文部科学省「情報モラル教育ポータルサイト」。<a href="https://www.mext.go.jp/zyoukatsu/moral/" target="_blank" rel="noopener noreferrer">教材の掲載元</a></li>
+              <li>政府広報「キキクルをご活用ください」。<a href="https://www.youtube.com/watch?v=b7prqBt2kSg" target="_blank" rel="noopener noreferrer">YouTube公式投稿</a></li>
+              <li>NOAA「Love is in the air, and sea」。<a href="https://www.noaa.gov/stories/love-is-in-air-and-sea-5-facts-about-affections-of-marine-creatures" target="_blank" rel="noopener noreferrer">タコの心臓の出典</a></li>
+              <li>日本ファクトチェックセンター（2026年6月1日）。<a href="https://www.factcheckcenter.jp/fact-check/disasters/india-hail-viral-video-ai-generated/" target="_blank" rel="noopener noreferrer">「インドで巨大な『雹（ひょう）』が降った? 動画は生成AI」</a></li>
+              <li>魯迅『藤野先生』（授業で扱った作品）。参考 <a href="https://www.archives.tohoku.ac.jp/luxun/story/" target="_blank" rel="noopener noreferrer">東北大学史料館「魯迅の仙台留学」</a></li>
+            </ol>
+          </details>
+        </div>
+      </section>
+
+      <footer><div class="container"><strong>FOR YOU<span>.</span></strong><p>論理国語 ／ 体験型ドキュメンタリー</p><button type="button" class="text-button no-script-hide" data-op="about">作品と行動記録について</button></div></footer>
+    </div>
+  </main>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="backdrop" data-op="close" aria-hidden="true"></div>
+    <section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <header class="sheet-header">
+        <h2 id="sheet-title"></h2>
+        <button class="close-button" type="button" data-op="close" aria-label="閉じる"><span data-icon="close"></span></button>
+      </header>
+      <div id="sheet-body" class="sheet-body"></div>
+    </section>
+  </div>
+  <p id="toast" class="toast" role="status" hidden></p>
+</body>
+</html>
